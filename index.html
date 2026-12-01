@@ -539,7 +539,7 @@ function pagesFor(b){
   if(b.recommend)P.push(`<div class="page"><span class="p-label">推薦序</span><p class="p-text">${esc(b.recommend)}</p><div class="p-sign">${esc(b.teacher)}</div></div>`);
   b.scans.forEach((s,k)=>{const u=imgOf(b,s,i*7+1+k);P.push(`<div class="page"><span class="p-label">作品原稿${b.scans.length>1?`　第 ${k+1} 頁`:''}</span><button class="scan" data-src="${u}" aria-label="放大檢視原稿"><img src="${u}" alt="${esc(b.title)} 原稿"></button><span class="scan-cap">點擊原稿可放大</span></div>`);});
   if(b.parent)P.push(`<div class="page"><span class="p-label">給小作家的話</span><p class="p-text p-hand">${esc(b.parent)}</p><div class="p-sign">家長</div></div>`);
-  P.push(`<div class="page"><span class="p-label">藏書卡</span><table class="card-table"><tr><th>書名</th><td>${esc(b.title)}</td></tr><tr><th>作者</th><td>${esc(clsSeat(b))}　${esc(b.author)}</td></tr><tr><th>文類</th><td>${esc(b.genre)}</td></tr><tr><th>收錄</th><td>${esc(b.year)} 學年度 明日小作家</td></tr><tr><th>投稿日期</th><td>${esc(b.date)}</td></tr><tr><th>推薦人</th><td>${esc(b.teacher)}</td></tr></table></div>`);
+  P.push(`<div class="page"><span class="p-label">藏書卡</span><table class="card-table"><tr><th>書名</th><td>${esc(b.title)}</td></tr><tr><th>作者</th><td>${esc(clsSeat(b))}　${esc(b.author)}</td></tr><tr><th>文類</th><td>${esc(b.genre)}</td></tr><tr><th>收錄</th><td>${esc(b.year)} 學年度 明日小作家</td></tr><tr><th>推薦人</th><td>${esc(b.teacher)}</td></tr></table></div>`);
   return P;
 }
 const perView=()=>window.innerWidth>=820?2:1;
