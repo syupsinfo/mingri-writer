@@ -1,5 +1,6 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>明日小作家書架</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
@@ -14,13 +15,13 @@
   --g-poem:#4A86C8; --g-prose:#3E9A6E; --g-diary:#E58C34; --g-tale:#B565A7;
   --f-hand:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif;
   --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-  --cur:url("images/cursor.png") 16 16, pointer;
+  --cur:url("assets/cursor.png") 16 16, pointer;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background-color:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='none' stroke='%237A7F8A' stroke-width='1.6' stroke-linecap='round' opacity='.22'%3E%3Cpath d='M30 40l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z'/%3E%3Cpath d='M180 60c10-14 30-4 24 10s-26 10-22-4 22-12 28 0'/%3E%3Cpath d='M40 190c20-10 40 10 60 0s40 10 60 0'/%3E%3Cpath d='M200 170l30 30M226 196l8-3-3 8M200 170l-6-2 2 6'/%3E%3C/g%3E%3Cg fill='%237A7F8A' opacity='.2' font-family='serif' font-size='22'%3E%3Ctext x='120' y='40'%3Eㄅ%3C/text%3E%3Ctext x='90' y='130'%3Eㄆ%3C/text%3E%3Ctext x='220' y='120'%3Eㄇ%3C/text%3E%3Ctext x='20' y='120'%3Eㄈ%3C/text%3E%3Ctext x='150' y='240'%3E字%3C/text%3E%3C/g%3E%3C/svg%3E")}
-.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 130px}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 a{color:var(--focus)}
@@ -105,20 +106,10 @@ a{color:var(--focus)}
 .shelf-label{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:var(--f-hand);font-weight:700;font-size:17px;border-right:2px dashed var(--wood-d);line-height:1.3;padding:6px}
 .shelf-label small{font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .spines{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;padding:16px 12px 0;min-height:250px;scrollbar-width:thin}
-.spine .who{top:auto!important;bottom:20px;font-family:var(--f-body)!important;font-weight:500!important;font-size:11px!important;line-height:1.2!important;letter-spacing:.02em!important;opacity:.95;padding-top:6px;border-top:1px solid rgba(255,255,255,.55)}
+.spine .who{top:auto!important;bottom:20px;font-family:var(--f-body)!important;font-weight:500!important;font-size:11px!important;line-height:1.35!important;letter-spacing:.04em!important;opacity:.95;padding-top:6px;border-top:1px solid rgba(255,255,255,.55);white-space:nowrap}
+.spine .who b{font-weight:700;text-combine-upright:all;-webkit-text-combine:horizontal}
 .spine{flex:0 0 auto;width:46px;height:var(--h);border:0;padding:0;background:var(--gc);border-radius:3px 3px 0 0;cursor:var(--cur);position:relative;transition:transform .18s,opacity .2s;box-shadow:inset 3px 0 0 rgba(255,255,255,.25),inset -3px 0 0 rgba(0,0,0,.14),7px 0 9px -5px rgba(50,30,10,.45)}
 .flying{position:fixed;z-index:70;margin:0;pointer-events:none;transition:none}
-.kid{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) - 6px);left:40px;width:120px;height:170px;z-index:40;pointer-events:none;transition:left .7s cubic-bezier(.4,.1,.3,1)}
-.kid #arm{transform-box:view-box;transform-origin:86px 74px;transition:transform .45s ease}
-.kid.walk .leg-l{animation:step .35s ease-in-out infinite alternate}
-.kid.walk .leg-r{animation:step .35s ease-in-out infinite alternate-reverse}
-.kid.walk .body{animation:bob .35s ease-in-out infinite alternate}
-.leg-l,.leg-r{transform-box:fill-box;transform-origin:50% 0}
-@keyframes step{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-@keyframes bob{to{transform:translateY(-3px)}}
-.kid-say{position:absolute;bottom:150px;left:58px;white-space:nowrap;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:3px 10px;font-family:var(--f-hand);font-size:15px;opacity:0;transform:translateY(6px);transition:.25s}
-.kid-say.on{opacity:1;transform:none}
-@media (hover:none),(max-width:820px){.kid{display:none}}
 .spine::before{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:rgba(255,255,255,.55)}
 .spine::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:3px;background:rgba(255,255,255,.55)}
 .spine span{position:absolute;top:22px;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;font-family:var(--f-hand);font-weight:700;font-size:var(--fs,14px);line-height:1;letter-spacing:.06em;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.25);max-height:calc(var(--h) - 112px);overflow:hidden}
@@ -176,19 +167,70 @@ a{color:var(--focus)}
 .lightbox.zoomed{place-items:start}
 .lightbox.zoomed img{max-width:none;max-height:none;width:min(1800px,220vw);cursor:zoom-out}
 .lb-close{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 12px)}
-@media (prefers-reduced-motion:reduce){#view>*,.hint i,.entry.walking .photo{animation:none}.bookcase,.kid{transition:none}}
+@media (prefers-reduced-motion:reduce){#view>*,.hint i,.entry.walking .photo{animation:none}.bookcase{transition:none}}
 @media (max-width:760px){.shelf{grid-template-columns:52px minmax(0,1fr)}.shelf-label{font-size:15px}}
+/* 搜尋與幸運書 */
+.mast-tools{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}
+.search{display:flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:3px 6px 3px 12px;min-width:0;margin:0}
+.search:focus-within{border-color:var(--focus)}
+.search svg{flex:0 0 auto}
+.search input{border:0;background:none;font:inherit;color:var(--ink);width:min(230px,52vw);min-width:0;outline:none;padding:5px 0}
+.search input::placeholder{color:var(--muted)}
+.search .clr{border:0;background:none;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;padding:2px 6px}
+.results .lead{margin-top:10px}
+.gcover .g{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;font-size:12px;color:#fff;background:var(--gc)}
+.lucky{position:fixed;inset:0;z-index:55;background:rgba(43,49,64,.5);display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+.lucky-card{position:relative;width:min(440px,100%);background:var(--paper);border-radius:14px;padding:28px 24px 22px;box-shadow:0 20px 40px -14px rgba(0,0,0,.45);text-align:center;animation:fadein .3s ease both}
+.lucky-card::before{content:"";position:absolute;top:-12px;left:50%;width:120px;height:26px;margin-left:-60px;background:color-mix(in srgb,var(--pink) 60%,transparent);transform:rotate(-3deg)}
+.lk-date{margin:0;color:var(--muted);font-size:13px;letter-spacing:.12em}
+.lucky-card h3{margin:2px 0 18px;font-family:var(--f-hand);font-size:28px}
+.lk-book{display:flex;gap:18px;align-items:center;text-align:left;min-height:170px}
+.lk-book .cover{width:120px;height:auto;flex:0 0 auto}
+.lk-book div:last-child{min-width:0}
+.lk-book b{display:block;font-family:var(--f-hand);font-size:23px;line-height:1.3;margin-bottom:8px}
+.lk-book span{display:block;color:var(--muted);font-size:14px}
+.rolling .lk-book{opacity:.55}
+.lk-btns{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.lk-btns button{border-radius:999px;padding:8px 18px;cursor:pointer;font-size:15px;border:2px solid var(--ink)}
+.lk-open{background:var(--ink);color:var(--paper)}
+.lk-again{background:var(--paper);color:var(--ink)}
+.lk-close{position:absolute;top:8px;right:10px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--muted);padding:4px 8px}
+@media (max-width:560px){.mast-tools{margin-left:0;width:100%}.search{flex:1}.search input{width:100%}}
+/* 讀書小精靈：點他抽書 */
+body[data-view="lobby"] .mast-tools{display:none}
+.elf{position:fixed;right:calc(env(safe-area-inset-right,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:40;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
+.elf-btn{pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;position:relative;width:84px;height:96px;animation:elf-float 3.2s ease-in-out infinite}
+.elf-btn svg{width:100%;height:100%;overflow:visible;display:block}
+.elf-btn:hover{animation-play-state:paused}
+.elf-btn:hover svg{transform:translateY(-4px) rotate(-5deg);transition:transform .2s}
+@keyframes elf-float{50%{transform:translateY(-6px)}}
+.elf-tag{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:var(--yellow);border:1.5px solid var(--wood-d);border-radius:999px;font-size:12px;font-weight:700;padding:0 9px;white-space:nowrap;color:var(--ink);line-height:1.6}
+.elf-say{max-width:min(240px,70vw);background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:6px 12px;font-family:var(--f-hand);font-size:15px;line-height:1.45;margin-bottom:10px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;position:relative}
+.elf-say::after{content:"";position:absolute;right:34px;bottom:-8px;width:12px;height:12px;background:var(--paper);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.elf-say.on{opacity:1;transform:none}
+.elf-say:empty{display:none}
+@media (max-width:560px){.elf-btn{width:64px;height:74px}}
+@media (prefers-reduced-motion:reduce){.elf-btn{animation:none}}
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <header class="mast">
-    <img src="images/logo.png" alt="校徽">
+    <img src="assets/logo.png" alt="校徽">
     <h1 class="grid-title" aria-label="明日小作家"><span>明</span><span>日</span><span>小</span><span>作</span><span>家</span></h1>
     <span class="mast-sub">藏書間</span>
+    <div class="mast-tools">
+      <form class="search" id="search-form" role="search">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="找標題、作者、座號（如 40112）" aria-label="搜尋作品" autocomplete="off">
+        <button type="button" class="clr" id="q-clear" aria-label="清除搜尋" hidden>×</button>
+      </form>
+    </div>
   </header>
   <main id="view"></main>
   <footer class="foot">
     <span>作品著作權屬於作者本人，經家長與學生同意後公開展示，姓名依規定遮蔽。</span>
+    <span style="font-size:12px">網站版本 2026.12.01</span>
   </footer>
 </div>
 
@@ -199,19 +241,62 @@ a{color:var(--focus)}
     <div class="reader-nav"><button class="icon-btn" id="r-prev">← 上一頁</button><span id="r-count"></span><button class="icon-btn" id="r-next">下一頁 →</button></div>
   </div>
 </div>
+<div class="elf" id="elf" hidden>
+  <span class="elf-say" id="elf-say" role="status" aria-live="polite"></span>
+  <button class="elf-btn" id="elf-btn" aria-label="抽一本今天的幸運書">
+    <svg viewBox="0 0 90 100" aria-hidden="true">
+      <ellipse cx="45" cy="96" rx="22" ry="3.5" fill="rgba(80,55,20,.2)"/>
+      <ellipse cx="22" cy="58" rx="13" ry="20" fill="#CFE6F5" opacity=".85" transform="rotate(-25 22 58)"/>
+      <ellipse cx="68" cy="58" rx="13" ry="20" fill="#CFE6F5" opacity=".85" transform="rotate(25 68 58)"/>
+      <path d="M28 88 C28 62 34 52 45 52 C56 52 62 62 62 88 Z" fill="#3E9C73"/>
+      <path d="M45 52 L40 62 L45 66 L50 62 Z" fill="#F5CF55"/>
+      <path d="M22 34 L31 39 L29 45 Z" fill="#F3C9A4"/>
+      <path d="M68 34 L59 39 L61 45 Z" fill="#F3C9A4"/>
+      <circle cx="45" cy="40" r="16" fill="#F3C9A4"/>
+      <circle cx="39" cy="41" r="2" fill="#2B2B33"/><circle cx="51" cy="41" r="2" fill="#2B2B33"/>
+      <circle cx="35" cy="46" r="3" fill="#E8728C" opacity=".45"/><circle cx="55" cy="46" r="3" fill="#E8728C" opacity=".45"/>
+      <path d="M41 48 Q45 51 49 48" stroke="#2B2B33" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <rect x="33" y="24" width="24" height="7" rx="2" fill="#2B3140"/>
+      <path d="M45 13 L68 21 L45 29 L22 21 Z" fill="#2B3140"/>
+      <path d="M45 21 L63 23 L63 33" stroke="#F5CF55" stroke-width="2" fill="none"/>
+      <circle cx="63" cy="35" r="2.6" fill="#F5CF55"/>
+      <path d="M26 70 L45 74 L64 70 L64 86 L45 90 L26 86 Z" fill="#FFFFFF" stroke="#C99A5B" stroke-width="1.5"/>
+      <path d="M45 74 L45 90" stroke="#C99A5B" stroke-width="1.5"/>
+      <path d="M30 75 L41 77 M30 79 L41 81 M49 77 L60 75 M49 81 L60 79" stroke="#E8728C" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="28" cy="78" r="4" fill="#F3C9A4"/><circle cx="62" cy="78" r="4" fill="#F3C9A4"/>
+    </svg>
+    <span class="elf-tag">抽書</span>
+  </button>
+</div>
+<div class="lucky" id="lucky" hidden role="dialog" aria-modal="true" aria-labelledby="lk-h">
+  <div class="lucky-card">
+    <button class="lk-close" id="lk-close" aria-label="關閉">×</button>
+    <p class="lk-date" id="lk-date"></p>
+    <h3 id="lk-h">今天的幸運書</h3>
+    <div class="lk-book" id="lk-book"></div>
+    <div class="lk-btns"><button class="lk-open" id="lk-open">打開這本書</button><button class="lk-again" id="lk-again">再抽一本</button></div>
+  </div>
+</div>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="作品原稿放大檢視">
   <button class="icon-btn lb-close" id="lb-close">關閉</button><img id="lb-img" alt="">
 </div>
 
+<script src="config.js"></script>
 <script>
 /* ========= 設定 =========
-   SHEET_CSV_URL：「書架總表」發布為 CSV 的網址。
-   COVER_MODE：書名頁封面樣式，'scan' = 用原稿局部當封面，'color' = 文類顏色封面。
-   圖檔放在網站 images/ 資料夾，總表「圖檔」欄填檔名（多頁用逗號分隔）。 */
-const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRolyuT8hU_WxPjHcjfXYVrD5JLEn0Vam7ACt__f-AksCHz0FaR0KUnxbdssV62sVS0irI5lpO-qMdo/pub?gid=0&single=true&output=csv';
-const COVER_MODE = 'scan';
-const IMAGE_DIR = 'images/';
-const PHOTO = IMAGE_DIR + 'entrance.jpg';
+   書架總表網址等設定放在 config.js，這個檔案（index.html）不需要修改。
+   資料夾：
+     assets/                 網站外觀用圖：首頁照片、校徽、游標
+     works/學年度/            作品原稿，檔名＝座號代碼：40112.jpg、40112-2.jpg、40112-3.jpg
+     covers/學年度/           封面小卡，檔名＝座號代碼：40112.jpg
+   座號代碼 = 年級 1 碼＋班別 2 碼＋座號 2 碼（四年一班 12 號 = 40112）。 */
+const CFG = window.MINGRI_CONFIG || {};
+const SHEET_CSV_URL = CFG.SHEET_CSV_URL || '';
+const COVER_MODE = CFG.COVER_MODE === 'color' ? 'color' : 'scan';
+const ASSET_DIR = 'assets/';
+const WORKS_DIR = 'works/';
+const COVERS_DIR = 'covers/';
+const PHOTO = ASSET_DIR + 'entrance.jpg';
 const GRADES = ['一年級','二年級','三年級','四年級','五年級','六年級'];
 const GENRES = {'記敘文':'--g-prose','應用文':'--g-diary','詩歌':'--g-poem','論說文':'--g-tale'};
 const HAND = '"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif';
@@ -222,16 +307,46 @@ function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.im
 
 /* ========= 讀取「書架總表」 ========= */
 function parseCSV(text){const rows=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c==='"')q=true;else if(c===','){row.push(f);f='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f='';}else f+=c;}if(f!==''||row.length){row.push(f);rows.push(row);}return rows.filter(r=>r.some(v=>v.trim()!==''));}
+const ZH='〇一二三四五六七八九';
+const zh=n=>n===10?'十':n<10?ZH[n]:n<20?'十'+ZH[n-10]:ZH[Math.floor(n/10)]+'十'+(n%10?ZH[n%10]:'');
+const toNum=v=>{v=String(v||'').trim();if(/^\d+$/.test(v))return +v;const m=v.match(/^[一二三四五六七八九十]+/);if(!m)return 0;const t=m[0];
+  if(t==='十')return 10;if(t.length===1)return ZH.indexOf(t);if(t[0]==='十')return 10+ZH.indexOf(t[1]);return ZH.indexOf(t[0])*10+(t[2]?ZH.indexOf(t[2]):0);};
+const pad=n=>String(n).padStart(2,'0');
+function finishBook(b){
+  const cr=String(b.clsRaw||'').trim(),cm=cr.match(/年(.+?)班/),cd=cr.match(/^(\d)(\d{2})$/);
+  const g=toNum(b.gradeRaw)||(cd?+cd[1]:toNum(cr)),c=toNum(b.classRaw)||(cm?toNum(cm[1]):cd?+cd[2]:0),st=toNum(b.seatRaw);
+  b.grade=g?(GRADES[g-1]||''):(b.gradeRaw||'');
+  b.cls=g&&c?`${zh(g)}年${zh(c)}班`:(b.clsRaw||'');
+  b.seat=st||'';
+  b.code=g&&c&&st?`${g}${pad(c)}${pad(st)}`:'';
+  return b;
+}
+const clsSeat=b=>b.cls+(b.seat?` ${b.seat} 號`:'');
 async function loadSheet(url){
   const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('無法讀取書架總表（'+res.status+'）');
   const [head,...rows]=parseCSV(await res.text());const idx=n=>head.findIndex(h=>h.trim()===n);const get=(r,n)=>{const i=idx(n);return i<0?'':(r[i]||'').trim();};
-  return rows.map(r=>({year:get(r,'學年度'),grade:get(r,'年級'),title:get(r,'作品標題'),genre:get(r,'文類'),author:get(r,'作者'),cls:get(r,'班級')||get(r,'推薦老師').split('導師')[0].trim(),date:get(r,'投稿日期'),authorNote:get(r,'作者的話'),teacher:get(r,'推薦老師'),recommend:get(r,'推薦序'),parent:get(r,'家長的話'),
-    scans:get(r,'圖檔').split(/[,，]/).map(s=>s.trim()).filter(Boolean).map(s=>({src:IMAGE_DIR+s})),coverCard:get(r,'封面小卡')?{src:IMAGE_DIR+get(r,'封面小卡')}:null})).filter(b=>b.title);
+  const files=v=>v.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+  return rows.map(r=>{
+    const b=finishBook({year:get(r,'學年度'),gradeRaw:get(r,'年級'),classRaw:get(r,'班別'),seatRaw:get(r,'座號'),clsRaw:get(r,'班級'),
+      title:get(r,'作品標題'),genre:get(r,'文類'),author:get(r,'作者'),date:get(r,'投稿日期'),authorNote:get(r,'作者的話'),
+      teacher:get(r,'推薦老師'),recommend:get(r,'推薦序'),parent:get(r,'家長的話')});
+    const base=WORKS_DIR+encodeURIComponent(b.year)+'/',custom=files(get(r,'圖檔')||get(r,'圖檔（選填）'));
+    if(custom.length){b.scans=custom.map(f=>({src:base+f.split('/').map(encodeURIComponent).join('/')}));}
+    else if(b.code){b.scans=[{src:base+b.code+'.jpg'}];b.probe=base+b.code;}
+    else b.scans=[];
+    b.coverCard=get(r,'封面小卡')&&b.code?{src:COVERS_DIR+encodeURIComponent(b.year)+'/'+b.code+'.jpg'}:null;
+    return b;
+  }).filter(b=>b.title);
+}
+/* 多頁作品：自動尋找 40112-2.jpg、40112-3.jpg…… */
+function probeMore(b){
+  if(!b.probe||b.probed)return;b.probed=true;let k=2;
+  (function next(){const im=new Image();im.onload=()=>{b.scans.push({src:`${b.probe}-${k}.jpg`});if(cur===b)showPages();if(++k<=9)next();};im.src=`${b.probe}-${k}.jpg`;})();
 }
 
 /* ========= 畫面 ========= */
 let LOAD_ERR=false,BOOKS=[],genre='全部',mode=COVER_MODE,cur=null,pageIdx=0;
-const imgOf=(b,s)=>s.src||'';
+const imgOf=(b,s,seed)=>s.src||(window.DEMO_IMG?window.DEMO_IMG(b,s,seed):'');
 const gcOf=b=>`var(${GENRES[b.genre]||'--pencil'})`;
 const years=()=>[...new Set(BOOKS.map(b=>b.year))].sort((a,b)=>b-a);
 
@@ -252,41 +367,25 @@ function cases(){
       return `<button class="case-card" data-year="${esc(y)}"><span class="mini" aria-hidden="true">${mini}</span><span><strong>${esc(y)} 學年度</strong><span>${yb.length} 本・${new Set(yb.map(b=>b.grade)).size} 個年級</span></span></button>`;
     }).join('')}</div></section>`;
 }
-const KID=`<div class="kid" id="kid" aria-hidden="true"><span class="kid-say" id="kid-say"></span><svg viewBox="0 0 120 170" width="120" height="170">
-  <ellipse cx="60" cy="164" rx="34" ry="5" fill="rgba(80,55,20,.25)"/>
-  <g class="leg-l"><rect x="44" y="112" width="13" height="42" rx="5" fill="#F3C9A4"/><rect x="40" y="150" width="20" height="10" rx="5" fill="#3B4A6B"/></g>
-  <g class="leg-r"><rect x="63" y="112" width="13" height="42" rx="5" fill="#F3C9A4"/><rect x="60" y="150" width="20" height="10" rx="5" fill="#3B4A6B"/></g>
-  <g class="body">
-    <rect x="40" y="98" width="40" height="24" rx="6" fill="#2F4A7A"/>
-    <rect x="36" y="62" width="48" height="44" rx="12" fill="#FFFFFF" stroke="#D9D2BE" stroke-width="2"/>
-    <rect x="40" y="66" width="40" height="38" rx="10" fill="#E8728C"/>
-    <rect x="46" y="72" width="28" height="14" rx="5" fill="#F5CF55"/>
-    <path d="M44 66 L48 104 M76 66 L72 104" stroke="#C4566F" stroke-width="3"/>
-    <rect x="28" y="70" width="10" height="36" rx="5" fill="#F3C9A4"/>
-    <g id="arm"><rect x="81" y="68" width="10" height="40" rx="5" fill="#F3C9A4"/><circle cx="86" cy="108" r="6" fill="#F3C9A4"/></g>
-    <circle cx="60" cy="40" r="23" fill="#F3C9A4"/>
-    <path d="M37 42 C35 18 50 13 60 13 C72 13 86 19 83 44 C80 33 72 30 60 30 C48 30 40 34 37 42 Z" fill="#2B2B33"/>
-    <path d="M38 38 C40 52 46 58 60 60 C74 58 80 52 82 38 C78 46 70 48 60 48 C50 48 42 46 38 38 Z" fill="#2B2B33"/>
-    <circle cx="44" cy="22" r="7" fill="#2B2B33"/><circle cx="76" cy="22" r="7" fill="#2B2B33"/>
-    <rect x="70" y="16" width="10" height="5" rx="2" fill="#E8728C"/>
-  </g></svg></div>`;
 function bookcase(y){
   const yb=BOOKS.filter(b=>b.year===y);
   const chips=['全部',...Object.keys(GENRES)].map(g=>`<button class="chip" data-g="${g}" aria-pressed="${g===genre}" style="--c:${GENRES[g]?`var(${GENRES[g]})`:'var(--pencil)'}">${g==='全部'?'':'<i></i>'}${g}</button>`).join('');
   const shelves=GRADES.map(g=>{
     const gb=yb.filter(b=>b.grade===g);
     const sp=gb.map(b=>{const i=BOOKS.indexOf(b),h=204+(i*29%26),fs=b.title.length>8?12:b.title.length>6?13:15;
-      return `<button class="spine" data-i="${i}" style="--gc:${gcOf(b)};--h:${h}px;--fs:${fs}px" aria-label="${esc(b.title)}，${esc(b.cls)} ${esc(b.author)}，${esc(b.genre)}" title="${esc(b.title)}｜${esc(b.cls)} ${esc(b.author)}"><span>${esc(b.title)}</span><span class="who">${esc(shortCls(b))}<br>${esc(b.author)}</span></button>`;}).join('');
+      return `<button class="spine" data-i="${i}" style="--gc:${gcOf(b)};--h:${h}px;--fs:${fs}px" aria-label="${esc(b.title)}，${esc(clsSeat(b))} ${esc(b.author)}，${esc(b.genre)}" title="${esc(b.title)}｜${esc(clsSeat(b))} ${esc(b.author)}"><span>${esc(b.title)}</span><span class="who">${spineWho(b)}</span></button>`;}).join('');
     return `<div class="shelf"><div class="shelf-label">${g.replace('年級','')}<br>年級<small>${gb.length} 本</small></div><div class="spines">${sp||'<span style="color:var(--muted);padding-bottom:20px">尚無作品</span>'}</div></div>`;
   }).join('');
   return `<section><div class="case-head"><div><button class="back" data-go="cases">← 回到書櫃選擇</button><h2>${esc(y)} 學年度書櫃</h2></div></div>
     ${ribbons(y,null)}
     <div class="stage" id="stage"><div class="bookcase" id="case">${shelves}</div></div>
-    <div class="legend"><span>共 ${yb.length} 本</span></div></section>${KID}`;
+    <div class="legend"><span>共 ${yb.length} 本</span></div></section>`;
 }
 const GKEY={narr:'記敘文',apply:'應用文',poem:'詩歌',essay:'論說文'};
 const keyOf=g=>Object.keys(GKEY).find(k=>GKEY[k]===g);
 const shortCls=b=>(b.cls||'').replace('年','').replace('班','');
+/* 書背下方：右欄「10號 吳○○」、左欄「三年一班」（直排） */
+const spineWho=b=>`${b.seat?`<b>${esc(b.seat)}</b>號`:''}${esc(b.author)}<br>${esc(b.cls)}`;
 function ribbons(y,active){
   const yb=BOOKS.filter(b=>b.year===y);
   const L=(label,on)=>46+label.length*17+(on?22:0);
@@ -297,10 +396,13 @@ function ribbons(y,active){
 function coverHTML(b){
   return `<div class="cover ${mode==='color'?'color':''}" style="--gc:${gcOf(b)}">${b.coverCard?`<div class="art card" data-lazy="card"></div>`:`<div class="art scan" data-lazy="scan"></div>`}<span class="slip">${esc(b.title)}</span></div>`;
 }
+function cardHTML(b,withGenre){
+  return `<button class="gcover" data-i="${BOOKS.indexOf(b)}" style="--gc:${gcOf(b)}" aria-label="${esc(b.title)}，${esc(b.cls)} ${esc(b.author)}">${coverHTML(b)}<b>${esc(b.title)}</b><span class="c">${esc(clsSeat(b))}　${esc(b.author)}${withGenre?`<span class="g">${esc(b.genre)}</span>`:''}</span></button>`;
+}
 function genrePage(y,k){
   const g=GKEY[k],gb=BOOKS.filter(b=>b.year===y&&b.genre===g);
   const secs=GRADES.map(gr=>{const list=gb.filter(b=>b.grade===gr);if(!list.length)return '';
-    return `<section class="gsec"><h3>${gr}<small>${list.length} 篇</small></h3><div class="covers">${list.map(b=>`<button class="gcover" data-i="${BOOKS.indexOf(b)}" aria-label="${esc(b.title)}，${esc(b.cls)} ${esc(b.author)}">${coverHTML(b)}<b>${esc(b.title)}</b><span class="c">${esc(b.cls)}　${esc(b.author)}</span></button>`).join('')}</div></section>`;}).join('');
+    return `<section class="gsec"><h3>${gr}<small>${list.length} 篇</small></h3><div class="covers">${list.map(b=>cardHTML(b,false)).join('')}</div></section>`;}).join('');
   return `<section><div class="gpage-head"><div><button class="back" data-go="y${esc(y)}">← 回到 ${esc(y)} 學年度書櫃</button>
     <h2 style="--c:var(${GENRES[g]})"><i></i>${esc(y)} 學年度・${g}</h2></div></div>
     ${ribbons(y,k)}
@@ -315,26 +417,85 @@ function fillCovers(){
 }
 function route(){
   const h=location.hash,m=h.match(/^#y(\d+)(?:-(narr|apply|poem|essay))?$/),y=m&&years().includes(m[1])?m[1]:null;
+  const view=y?'case':h==='#cases'?'cases':'lobby';document.body.dataset.view=view;updateElf(view);
   $('#view').innerHTML=y?(m[2]?genrePage(y,m[2]):bookcase(y)):h==='#cases'?cases():lobby();
   if(y&&m[2]&&mode==='scan')fillCovers();
   window.scrollTo(0,0);
 }
-const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* 小孩走到書旁邊，伸手指向滑過的書 */
-let walkT;
-function kidTo(sp){
-  const kid=$('#kid');if(!kid||getComputedStyle(kid).display==='none')return;
-  const r=sp.getBoundingClientRect(),W=120;
-  const x=Math.max(8,Math.min(innerWidth-W-8,r.left-W*.72));
-  if(Math.abs(parseFloat(kid.style.left||40)-x)>4){kid.classList.add('walk');clearTimeout(walkT);walkT=setTimeout(()=>kid.classList.remove('walk'),700);}
-  kid.style.left=x+'px';
-  const sx=x+86,sy=innerHeight-170+74,tx=r.left+r.width/2,ty=r.top+Math.min(r.height*.5,60);
-  const deg=Math.atan2(ty-sy,tx-sx)*180/Math.PI-90;
-  kid.querySelector('#arm').style.transform=`rotate(${Math.max(-200,Math.min(30,deg))}deg)`;
-  const say=$('#kid-say');say.textContent=`想看「${BOOKS[+sp.dataset.i].title}」`;say.classList.add('on');
+/* ========= 搜尋（每一層都能用） ========= */
+let Q='',QALL=false;
+const nm=v=>String(v||'').replace(/[○〇◯Ｏ\s　]/g,'').toLowerCase();
+const nmCls=v=>nm(v).replace(/[年班]/g,'');
+function viewYear(){const m=location.hash.match(/^#y(\d+)/);return m&&years().includes(m[1])?m[1]:null;}
+let NAME_HIT=false;
+/* 姓名已遮蔽：○ 當成「任何一個字」。王小明、王明、王小、王 都能找到王○明 */
+function nameHit(m,q){
+  m=String(m||'');if(!q||!m||q.length>m.length)return false;
+  const eq=(a,b)=>a===b||b==='○'||b==='〇';
+  if([...q].every((ch,k)=>eq(ch,m[k])))return true;
+  return q.length===2&&m.length>=3&&q[0]===m[0]&&q[1]===m[m.length-1];
 }
-function kidRest(){const kid=$('#kid');if(!kid)return;kid.querySelector('#arm').style.transform='';$('#kid-say').classList.remove('on');}
+const isCode=v=>/^\d{1,5}$/.test(v);
+function hits(){
+  const raw=Q.replace(/[\s　]/g,''),y=viewYear(),inScope=b=>QALL||!y||b.year===y;NAME_HIT=false;
+  if(isCode(raw))return BOOKS.filter(b=>inScope(b)&&b.code&&b.code.startsWith(raw));
+  const q=nm(raw),qc=nmCls(raw);
+  return BOOKS.filter(b=>{
+    if(!inScope(b))return false;
+    if([b.title,b.genre,b.grade,b.teacher].some(f=>nm(f).includes(q))||(qc&&nmCls(b.cls).includes(qc)))return true;
+    if(nameHit(b.author,raw)){NAME_HIT=true;return true;}
+    return false;
+  });
+}
+function searchView(){
+  const y=viewYear(),list=hits(),ys=[...new Set(list.map(b=>b.year))].sort((a,b)=>b-a);
+  const scope=y?`<span class="seg" role="group" aria-label="搜尋範圍"><button data-scope="year" aria-pressed="${!QALL}">${esc(y)} 學年度</button><button data-scope="all" aria-pressed="${QALL}">全部學年度</button></span>`:'<span class="ribbon-tip" style="margin:0">範圍：全部學年度</span>';
+  const secs=ys.map(yy=>{const yl=list.filter(b=>b.year===yy).sort((a,b)=>GRADES.indexOf(a.grade)-GRADES.indexOf(b.grade));
+    return `<section class="gsec"><h3>${esc(yy)} 學年度<small>${yl.length} 本</small></h3><div class="covers">${yl.map(b=>cardHTML(b,true)).join('')}</div></section>`;}).join('');
+  return `<section class="results"><div class="gpage-head"><div><button class="back" data-clear>← 結束搜尋</button><h2>搜尋「${esc(Q)}」</h2></div><div class="tools">${scope}</div></div>
+    <p class="lead">${list.length?`找到 ${list.length} 本。`:'找不到符合的作品。可以試試標題的一部分、作者姓名、座號代碼（例如 40112，或只打 401 找全班）。'}${NAME_HIT?'<br>姓名已遮蔽，結果可能包含同姓或同字的其他作者。':''}${isCode(Q.trim())&&ys.length>1?'<br>座號每年重新編排，不同學年度的同一個號碼是不同的學生。':''}</p>${secs}</section>`;
+}
+function render(){
+  if(!Q)return route();
+  $('#view').innerHTML=searchView();if(mode==='scan')fillCovers();
+}
+function clearSearch(){Q='';QALL=false;$('#q').value='';$('#q-clear').hidden=true;}
+
+/* ========= 今天的幸運書 ========= */
+let luckyI=-1,rollT=null;
+function todayPick(){const d=new Date(),r=rng(d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate());r();return Math.floor(r()*BOOKS.length);}
+function showLucky(i,light){
+  luckyI=i;const b=BOOKS[i];
+  $('#lk-book').innerHTML=`${coverHTML(b)}<div><b>${esc(b.title)}</b><span>${esc(clsSeat(b))}　${esc(b.author)}</span><span>${esc(b.year)} 學年度・${esc(b.genre)}</span></div>`;
+  if(light)return;
+  const art=$('#lk-book .art'),u=b.coverCard?imgOf(b,b.coverCard,i*7+3):(b.scans[0]?imgOf(b,b.scans[0],i*7+1):'');
+  if(u&&art)art.style.backgroundImage=`url('${u}')`;
+}
+function roll(final,title){
+  $('#lk-h').textContent=title;clearInterval(rollT);
+  const card=$('.lucky-card');
+  if(reduced()||BOOKS.length<2)return showLucky(final);
+  let n=0;card.classList.add('rolling');
+  rollT=setInterval(()=>{if(++n>11){clearInterval(rollT);card.classList.remove('rolling');showLucky(final);return;}showLucky(Math.floor(Math.random()*BOOKS.length),true);},70);
+}
+function openLucky(){
+  if(!BOOKS.length)return;lastFocus=document.activeElement;
+  const d=new Date();$('#lk-date').textContent=`${d.getMonth()+1} 月 ${d.getDate()} 日`;
+  $('#lucky').hidden=false;roll(todayPick(),'今天的幸運書');$('#lk-again').focus();
+}
+let sayT=null,greeted=false;
+function elfSay(text,ms,delay){
+  clearTimeout(sayT);const el=$('#elf-say');
+  const run=()=>{if(text){el.textContent=text;el.classList.add('on');if(ms)sayT=setTimeout(()=>el.classList.remove('on'),ms);}else el.classList.remove('on');};
+  if(delay)sayT=setTimeout(run,delay);else run();
+}
+function updateElf(view){
+  const elf=$('#elf');elf.hidden=view==='lobby'||!BOOKS.length;
+  if(!elf.hidden&&!greeted){greeted=true;setTimeout(()=>elfSay('點我，抽一本今天的幸運書！',4500),700);}
+}
+function closeLucky(){clearInterval(rollT);$('#lucky').hidden=true;}
+
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* 書從書架抽出來，再打開 */
 function pullOut(sp,done){
@@ -357,13 +518,13 @@ function pagesFor(b){
   const art=b.coverCard?`<div class="art card" style="background-image:url('${imgOf(b,b.coverCard,i*7+3)}')"></div>`
     :`<div class="art scan" style="background-image:url('${b.scans[0]?imgOf(b,b.scans[0],i*7+1):''}')"></div>`;
   P.push(`<div class="page title" style="--gc:${gc}"><div class="cover-wrap"><div class="cover ${mode==='color'?'color':''}">${art}<span class="slip">${esc(b.title)}</span></div></div>
-    <h4 class="p-title">${esc(b.title)}</h4><div class="p-meta">${esc(b.cls)}　${esc(b.author)}　著・${esc(b.genre)}${b.coverCard?'・封面為作者自繪':''}</div>
+    <h4 class="p-title">${esc(b.title)}</h4><div class="p-meta">${esc(clsSeat(b))}　${esc(b.author)}　著・${esc(b.genre)}${b.coverCard?'・封面為作者自繪':''}</div>
     <div class="seal" aria-hidden="true">明日<br>小作家<br>${esc(b.year)}</div></div>`);
   if(b.authorNote)P.push(`<div class="page"><span class="p-label">作者的話</span><p class="p-text p-hand">${esc(b.authorNote)}</p><div class="p-sign">${esc(b.author)}</div></div>`);
   if(b.recommend)P.push(`<div class="page"><span class="p-label">推薦序</span><p class="p-text">${esc(b.recommend)}</p><div class="p-sign">${esc(b.teacher)}</div></div>`);
   b.scans.forEach((s,k)=>{const u=imgOf(b,s,i*7+1+k);P.push(`<div class="page"><span class="p-label">作品原稿${b.scans.length>1?`　第 ${k+1} 頁`:''}</span><button class="scan" data-src="${u}" aria-label="放大檢視原稿"><img src="${u}" alt="${esc(b.title)} 原稿"></button><span class="scan-cap">點擊原稿可放大</span></div>`);});
   if(b.parent)P.push(`<div class="page"><span class="p-label">給小作家的話</span><p class="p-text p-hand">${esc(b.parent)}</p><div class="p-sign">家長</div></div>`);
-  P.push(`<div class="page"><span class="p-label">藏書卡</span><table class="card-table"><tr><th>書名</th><td>${esc(b.title)}</td></tr><tr><th>作者</th><td>${esc(b.cls)}　${esc(b.author)}</td></tr><tr><th>文類</th><td>${esc(b.genre)}</td></tr><tr><th>收錄</th><td>${esc(b.year)} 學年度 明日小作家</td></tr><tr><th>投稿日期</th><td>${esc(b.date)}</td></tr><tr><th>推薦人</th><td>${esc(b.teacher)}</td></tr></table></div>`);
+  P.push(`<div class="page"><span class="p-label">藏書卡</span><table class="card-table"><tr><th>書名</th><td>${esc(b.title)}</td></tr><tr><th>作者</th><td>${esc(clsSeat(b))}　${esc(b.author)}</td></tr><tr><th>文類</th><td>${esc(b.genre)}</td></tr><tr><th>收錄</th><td>${esc(b.year)} 學年度 明日小作家</td></tr><tr><th>投稿日期</th><td>${esc(b.date)}</td></tr><tr><th>推薦人</th><td>${esc(b.teacher)}</td></tr></table></div>`);
   return P;
 }
 const perView=()=>window.innerWidth>=820?2:1;
@@ -377,13 +538,20 @@ function showPages(){
   $('#r-prev').disabled=pageIdx===0;$('#r-next').disabled=pageIdx+n>=P.length;
 }
 let lastFocus=null;
-function openBook(i){cur=BOOKS[i];pageIdx=0;lastFocus=document.activeElement;$('#r-title').textContent=`${cur.title}｜${cur.cls} ${cur.author}`;$('#reader').hidden=false;document.body.style.overflow='hidden';showPages();$('#r-close').focus();}
+function openBook(i){cur=BOOKS[i];probeMore(cur);pageIdx=0;lastFocus=document.activeElement;$('#r-title').textContent=`${cur.title}｜${clsSeat(cur)} ${cur.author}`;$('#reader').hidden=false;document.body.style.overflow='hidden';showPages();$('#r-close').focus();}
 function closeBook(){$('#reader').hidden=true;document.body.style.overflow='';cur=null;lastFocus&&lastFocus.focus();}
 function turn(d){if(!cur)return;pageIdx+=d*perView();showPages();}
 
 document.addEventListener('click',e=>{
   const t=e.target;
-  const sp=t.closest('.spine');if(sp){kidTo(sp);return pullOut(sp,()=>openBook(+sp.dataset.i));}
+  if(t.closest('#elf-btn')){elfSay('',0);return openLucky();}
+  if(t.id==='lk-close'||t.id==='lucky'){closeLucky();lastFocus&&lastFocus.focus();return;}
+  if(t.id==='lk-open'){const i=luckyI;closeLucky();return openBook(i);}
+  if(t.id==='lk-again'){let i=luckyI;if(BOOKS.length>1)while(i===luckyI)i=Math.floor(Math.random()*BOOKS.length);return roll(i,'今天的好手氣');}
+  if(t.id==='q-clear'){clearSearch();render();$('#q').focus();return;}
+  if(t.closest('[data-clear]')){clearSearch();render();window.scrollTo(0,0);return;}
+  const scp=t.closest('[data-scope]');if(scp){QALL=scp.dataset.scope==='all';render();return;}
+  const sp=t.closest('.spine');if(sp){return pullOut(sp,()=>openBook(+sp.dataset.i));}
   const gc=t.closest('.gcover');if(gc){return pullOut(gc.querySelector('.cover'),()=>openBook(+gc.dataset.i));}
   if(t.closest('#enter')){const en=$('#entry');if(reduced()){location.hash='cases';return;}en.classList.add('walking');setTimeout(()=>{location.hash='cases';},780);return;}
   const cc=t.closest('.case-card');if(cc){genre='全部';location.hash='y'+cc.dataset.year;return;}
@@ -398,12 +566,18 @@ document.addEventListener('click',e=>{
   if(t.id==='r-next')return turn(1);
 });
 document.addEventListener('keydown',e=>{
+  if(!$('#lucky').hidden){if(e.key==='Escape'){closeLucky();lastFocus&&lastFocus.focus();}return;}
   if(!$('#lightbox').hidden){if(e.key==='Escape')$('#lightbox').hidden=true;return;}
   if(!cur)return;if(e.key==='Escape')closeBook();else if(e.key==='ArrowRight')turn(1);else if(e.key==='ArrowLeft')turn(-1);
 });
-window.addEventListener('hashchange',route);
-document.addEventListener('mouseover',e=>{const sp=e.target.closest&&e.target.closest('.spine');if(sp)kidTo(sp);});
-document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('.spine')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.spine')))kidRest();});
+window.addEventListener('hashchange',()=>{clearSearch();route();});
+let qT;
+$('#search-form').addEventListener('submit',e=>{e.preventDefault();clearTimeout(qT);Q=$('#q').value.trim();render();});
+$('#q').addEventListener('input',e=>{$('#q-clear').hidden=!$('#q').value;if(e.isComposing)return;clearTimeout(qT);qT=setTimeout(()=>{Q=$('#q').value.trim();render();},220);});
+$('#q').addEventListener('compositionend',()=>{clearTimeout(qT);Q=$('#q').value.trim();render();});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#q').value){clearSearch();render();}});
+document.addEventListener('mouseover',e=>{const bk=e.target.closest&&e.target.closest('.spine,.gcover');if(bk)elfSay(`想看「${BOOKS[+bk.dataset.i].title}」嗎？`);});
+document.addEventListener('mouseout',e=>{const bk=e.target.closest&&e.target.closest('.spine,.gcover');if(bk&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.spine,.gcover')))elfSay('',0,700);});
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>cur&&showPages(),150);});
 
 (async function start(){
@@ -411,7 +585,10 @@ let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>
   if(SHEET_CSV_URL){
     try{BOOKS=await loadSheet(SHEET_CSV_URL);}
     catch(err){BOOKS=[];LOAD_ERR=true;console.error(err);}
-  }else console.warn('尚未設定 SHEET_CSV_URL');
+  }else if(window.DEMO_BOOKS){BOOKS=window.DEMO_BOOKS();if(window.DEMO_READY)await window.DEMO_READY(BOOKS);}
+  else console.warn('尚未設定 SHEET_CSV_URL');
   route();
 })();
 </script>
+
+</body></html>
