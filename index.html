@@ -105,7 +105,15 @@ a{color:var(--focus)}
 .shelf::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-16px;height:16px;background:linear-gradient(#F6E2BA,#E2B97A 45%,#B98545);box-shadow:0 4px 6px -3px rgba(60,35,10,.5);z-index:1}
 .shelf-label{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:var(--f-hand);font-weight:700;font-size:17px;border-right:2px dashed var(--wood-d);line-height:1.3;padding:6px}
 .shelf-label small{font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.spines{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;padding:16px 12px 0;min-height:250px;scrollbar-width:thin}
+.spines{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:stretch;gap:18px 0;padding:12px 12px 0;min-height:250px}
+/* 班級區塊：每班至少三本書寬，班牌在上方 */
+.cls-block{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:8px;padding:0 12px;border-left:2px dashed rgba(150,105,50,.35);border-bottom:5px solid rgba(185,133,69,.55)}
+.cls-block:first-child{border-left:0;padding-left:2px}
+.cls-books{display:flex;align-items:flex-end;gap:4px;min-width:146px}
+.plaque{align-self:center;font-family:var(--f-hand);font-weight:700;font-size:15px;line-height:1;padding:7px 14px;color:var(--pc);background:var(--pb);border:2px dashed var(--pc);border-radius:10px;box-shadow:0 2px 0 rgba(90,58,20,.18);white-space:nowrap}
+.plaque.s1{border-radius:999px}
+.plaque.s2{border-style:dotted;border-width:3px;border-radius:14px 4px 14px 4px}
+.plaque i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pc);margin-right:6px;vertical-align:middle;opacity:.7}
 .spine .who{top:auto!important;bottom:20px;font-family:var(--f-body)!important;font-weight:500!important;font-size:11px!important;line-height:1.35!important;letter-spacing:.04em!important;opacity:.95;padding-top:6px;border-top:1px solid rgba(255,255,255,.55);white-space:nowrap}
 .spine .who b{font-weight:700;text-combine-upright:all;-webkit-text-combine:horizontal}
 .spine{flex:0 0 auto;width:46px;height:var(--h);border:0;padding:0;background:var(--gc);border-radius:3px 3px 0 0;cursor:var(--cur);position:relative;transition:transform .18s,opacity .2s;box-shadow:inset 3px 0 0 rgba(255,255,255,.25),inset -3px 0 0 rgba(0,0,0,.14),7px 0 9px -5px rgba(50,30,10,.45)}
@@ -154,7 +162,7 @@ a{color:var(--focus)}
 .cover .art.card{background-size:cover;background-position:center}
 .cover .slip{position:absolute;top:12px;right:12px;z-index:2;background:#FFFEF8;color:#22262D;border:1px solid rgba(0,0,0,.18);writing-mode:vertical-rl;font-family:var(--f-hand);font-weight:700;padding:8px 5px;letter-spacing:.1em;line-height:1.1;font-size:15px;max-height:80%}
 .cover .art.card ~ .slip{display:none}
-.seal{width:84px;height:84px;border:3px solid var(--seal);color:var(--seal);font-family:var(--f-hand);font-weight:700;display:grid;place-items:center;text-align:center;line-height:1.15;font-size:15px;transform:rotate(-6deg);margin-top:auto;align-self:flex-end;opacity:.85}
+.seal{min-width:84px;min-height:64px;padding:8px 9px;border:3px solid var(--seal);color:var(--seal);font-family:var(--f-hand);font-weight:700;display:grid;place-items:center;align-content:center;gap:3px;text-align:center;line-height:1.15;font-size:15px;white-space:nowrap;transform:rotate(-6deg);margin-top:auto;align-self:flex-end;opacity:.85}
 .scan{border:0;padding:0;background:none;cursor:zoom-in;flex:1;min-height:0;display:flex;justify-content:center}
 .scan img{max-height:100%;max-width:100%;object-fit:contain;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .scan-cap{font-size:13px;color:#6A6F78;text-align:center}
@@ -168,7 +176,7 @@ a{color:var(--focus)}
 .lightbox.zoomed img{max-width:none;max-height:none;width:min(1800px,220vw);cursor:zoom-out}
 .lb-close{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 12px)}
 @media (prefers-reduced-motion:reduce){#view>*,.hint i,.entry.walking .photo{animation:none}.bookcase{transition:none}}
-@media (max-width:760px){.shelf{grid-template-columns:52px minmax(0,1fr)}.shelf-label{font-size:15px}}
+@media (max-width:760px){.shelf{grid-template-columns:52px minmax(0,1fr)}.shelf-label{font-size:15px}.spines{padding:12px 4px 0}.cls-block{padding:0 6px}.cls-block:first-child{padding-left:0}.cls-books{min-width:118px;flex-wrap:wrap;row-gap:10px}.cls-books .spine{width:38px}.plaque{font-size:13px;padding:6px 9px}}
 /* 搜尋與幸運書 */
 .mast-tools{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}
 .search{display:flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:3px 6px 3px 12px;min-width:0;margin:0}
@@ -372,8 +380,13 @@ function bookcase(y){
   const chips=['全部',...Object.keys(GENRES)].map(g=>`<button class="chip" data-g="${g}" aria-pressed="${g===genre}" style="--c:${GENRES[g]?`var(${GENRES[g]})`:'var(--pencil)'}">${g==='全部'?'':'<i></i>'}${g}</button>`).join('');
   const shelves=GRADES.map(g=>{
     const gb=yb.filter(b=>b.grade===g);
-    const sp=gb.map(b=>{const i=BOOKS.indexOf(b),h=204+(i*29%26),fs=b.title.length>8?12:b.title.length>6?13:15;
-      return `<button class="spine" data-i="${i}" style="--gc:${gcOf(b)};--h:${h}px;--fs:${fs}px" aria-label="${esc(b.title)}，${esc(clsSeat(b))} ${esc(b.author)}，${esc(b.genre)}" title="${esc(b.title)}｜${esc(clsSeat(b))} ${esc(b.author)}"><span>${esc(b.title)}</span><span class="who">${spineWho(b)}</span></button>`;}).join('');
+    const spine=b=>{const i=BOOKS.indexOf(b),h=204+(i*29%26),fs=b.title.length>8?12:b.title.length>6?13:15;
+      return `<button class="spine" data-i="${i}" style="--gc:${gcOf(b)};--h:${h}px;--fs:${fs}px" aria-label="${esc(b.title)}，${esc(clsSeat(b))} ${esc(b.author)}，${esc(b.genre)}" title="${esc(b.title)}｜${esc(clsSeat(b))} ${esc(b.author)}"><span>${esc(b.title)}</span><span class="who">${spineWho(b)}</span></button>`;};
+    /* 依班級分區：沒有作品的班不出現；班號小的在左；每班至少三本書寬 */
+    const groups=[];gb.forEach(b=>{const k=b.cls||'其他';let gp=groups.find(x=>x.k===k);if(!gp)groups.push(gp={k,n:+(b.code||'').slice(1,3)||99,list:[]});gp.list.push(b);});
+    groups.sort((a,b)=>a.n-b.n);
+    const sp=groups.map(gp=>{gp.list.sort((a,b)=>(+a.seat||99)-(+b.seat||99));const pl=PLAQUES[(gp.n-1)%PLAQUES.length]||PLAQUES[0];
+      return `<div class="cls-block"><div class="plaque s${(gp.n-1)%3}" style="--pc:${pl[0]};--pb:${pl[1]}"><i></i>${esc(gp.k)}</div><div class="cls-books">${gp.list.map(spine).join('')}</div></div>`;}).join('');
     return `<div class="shelf"><div class="shelf-label">${g.replace('年級','')}<br>年級<small>${gb.length} 本</small></div><div class="spines">${sp||'<span style="color:var(--muted);padding-bottom:20px">尚無作品</span>'}</div></div>`;
   }).join('');
   return `<section><div class="case-head"><div><button class="back" data-go="cases">← 回到書櫃選擇</button><h2>${esc(y)} 學年度書櫃</h2></div></div>
@@ -384,8 +397,10 @@ function bookcase(y){
 const GKEY={narr:'記敘文',apply:'應用文',poem:'詩歌',essay:'論說文'};
 const keyOf=g=>Object.keys(GKEY).find(k=>GKEY[k]===g);
 const shortCls=b=>(b.cls||'').replace('年','').replace('班','');
-/* 書背下方：右欄「10號 吳○○」、左欄「三年一班」（直排） */
-const spineWho=b=>`${b.seat?`<b>${esc(b.seat)}</b>號`:''}${esc(b.author)}<br>${esc(b.cls)}`;
+/* 書背下方：「10號 吳○○」（班級改由上方班牌顯示） */
+const spineWho=b=>`${b.seat?`<b>${esc(b.seat)}</b>號`:''}${esc(b.author)}`;
+/* 班牌花色：[字與框線色, 底色]，依班號輪流 */
+const PLAQUES=[['#C0567A','#FDEBF1'],['#3F7FB5','#E8F2FB'],['#3E8C5F','#E9F6EE'],['#B9792A','#FFF3DC'],['#7B5CB0','#F1EBFA'],['#2E8C8C','#E4F5F4']];
 function ribbons(y,active){
   const yb=BOOKS.filter(b=>b.year===y);
   const L=(label,on)=>46+label.length*17+(on?22:0);
@@ -519,7 +534,7 @@ function pagesFor(b){
     :`<div class="art scan" style="background-image:url('${b.scans[0]?imgOf(b,b.scans[0],i*7+1):''}')"></div>`;
   P.push(`<div class="page title" style="--gc:${gc}"><div class="cover-wrap"><div class="cover ${mode==='color'?'color':''}">${art}<span class="slip">${esc(b.title)}</span></div></div>
     <h4 class="p-title">${esc(b.title)}</h4><div class="p-meta">${esc(clsSeat(b))}　${esc(b.author)}　著・${esc(b.genre)}${b.coverCard?'・封面為作者自繪':''}</div>
-    <div class="seal" aria-hidden="true">明日<br>小作家<br>${esc(b.year)}</div></div>`);
+    <div class="seal" aria-hidden="true"><small style="font-size:13px">${esc(b.year)}學年度</small><span>明日小作家</span></div></div>`);
   if(b.authorNote)P.push(`<div class="page"><span class="p-label">作者的話</span><p class="p-text p-hand">${esc(b.authorNote)}</p><div class="p-sign">${esc(b.author)}</div></div>`);
   if(b.recommend)P.push(`<div class="page"><span class="p-label">推薦序</span><p class="p-text">${esc(b.recommend)}</p><div class="p-sign">${esc(b.teacher)}</div></div>`);
   b.scans.forEach((s,k)=>{const u=imgOf(b,s,i*7+1+k);P.push(`<div class="page"><span class="p-label">作品原稿${b.scans.length>1?`　第 ${k+1} 頁`:''}</span><button class="scan" data-src="${u}" aria-label="放大檢視原稿"><img src="${u}" alt="${esc(b.title)} 原稿"></button><span class="scan-cap">點擊原稿可放大</span></div>`);});
