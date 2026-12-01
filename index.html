@@ -314,7 +314,7 @@ const toNum=v=>{v=String(v||'').trim();if(/^\d+$/.test(v))return +v;const m=v.ma
 const pad=n=>String(n).padStart(2,'0');
 function finishBook(b){
   const cr=String(b.clsRaw||'').trim(),cm=cr.match(/年(.+?)班/),cd=cr.match(/^(\d)(\d{2})$/);
-  const g=toNum(b.gradeRaw)||(cd?+cd[1]:toNum(cr)),c=toNum(b.classRaw)||(cm?toNum(cm[1]):cd?+cd[2]:0),st=toNum(b.seatRaw);
+  const g=toNum(b.gradeRaw)||(cd?+cd[1]:toNum(cr)),c=toNum(b.classRaw)||(cm?toNum(cm[1]):cd?+cd[2]:toNum(cr)),st=toNum(b.seatRaw);
   b.grade=g?(GRADES[g-1]||''):(b.gradeRaw||'');
   b.cls=g&&c?`${zh(g)}年${zh(c)}班`:(b.clsRaw||'');
   b.seat=st||'';
